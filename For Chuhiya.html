@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Chuhiya</title>
+<meta name="claude:search" content="A slow story of loving notes for Chuhiya with floating hearts. Tap once and the lines type out slowly, ending in a surprise.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#5c1040;--ink:#fff4fb;--pink:#ff8fc0;--gold:#ffd166;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;box-sizing:border-box}
+h1{font-size:clamp(2rem,9vw,3.4rem);line-height:1.15;margin:12px 0;font-weight:800}
+p{font-size:1.25rem;max-width:22em;min-height:4.8em;margin:0 0 16px}
+.f{position:fixed;top:-50px;pointer-events:none;animation:fall linear forwards;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(40deg)}}
+.mouse{font-size:6rem;line-height:1.2}
+button{font:800 1.15rem "Baloo 2",system-ui,sans-serif;background:var(--gold);color:var(--bg);border:0;border-radius:99px;padding:12px 30px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+  <div class="mouse" id="m" aria-hidden="true">🐭🎁</div>
+  <h1 id="h">Hey Chuhiya</h1>
+  <p id="t" aria-live="polite">I made something for you. Stay with me.</p>
+  <button id="b">Begin</button>
+  <div style="position:absolute;left:24px;right:24px;bottom:16px;height:4px" aria-hidden="true"><div id="g" style="height:100%;width:0;background:var(--pink);border-radius:4px"></div></div>
+</main>
+<script>
+const steps=[["🐭","Hey Chuhiya…"],["🤫","Sit comfortably. I have a few things to tell you."],["🎧","No skipping. Just you, me and these little words."],["💭","I was thinking about what to give you."],["🛍️","Something from a shop felt too ordinary."],["💌","So I made you a small place full of hearts."],["🌸","Let’s start with your smile."],["🥰","It has a way of fixing a bad day."],["😂","Then there’s your laugh. I could listen to it again and again."],["😤","And your cute anger. Very scary. Like a tiny mouse."],["🧀","Don’t argue. You are officially my Chuhiya."],["🗣️","I love your random talks, even the ones that go nowhere."],["🌙","Some conversations with you make time disappear."],["🤍","You may not notice how much you matter."],["✨","So let me say it slowly. You matter a lot."],["🌧️","On your hard days, I want you to remember that."],["🤝","You don’t always have to be strong with me."],["👂","Tell me the big things, and the silly little things too."],["🙈","Yes, I will still tease you. That is not changing."],["🍫","But I will also try to make you smile after it."],["🌈","I hope your dreams come closer, one by one."],["💪","I hope you believe in yourself on the days it feels hard."],["😴","I hope your nights are peaceful and your mornings light."],["🎀","I hope life is as gentle with you as you deserve."],["📸","And I hope we make many more memories to laugh about."],["💖","Thank you for being you, Chuhiya."],["🫶","Now close your eyes and count to three."],["🎁","One… two… three…"],["🎆","Happy New Year, Chuhiya! ❤️"]];
+const c=document.getElementById('c'),x=c.getContext('2d');let p=[],i=-1,run=false;
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function burst(){const cx=Math.random()*c.width,cy=Math.random()*c.height*.55+40,col=['#ff8fc0','#ffd166','#7ee8d0','#fff4fb'][Math.random()*4|0];
+ for(let k=0;k<60;k++){const a=Math.random()*6.283,s=Math.random()*4+1;p.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,col})}
+ if(!run){run=true;tick()}}
+function tick(){x.clearRect(0,0,c.width,c.height);p=p.filter(q=>q.l>0);
+ for(const q of p){q.x+=q.vx;q.y+=q.vy;q.vy+=.04;q.l-=.014;x.globalAlpha=Math.max(q.l,0);x.fillStyle=q.col;x.beginPath();x.arc(q.x,q.y,2.5,0,7);x.fill()}
+ if(p.length)requestAnimationFrame(tick);else run=false}
+const bar=document.getElementById('g'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let timer;
+let taps=0;
+function type(text,done){let n=0;const a=Array.from(text);t.textContent='';
+ (function w(){t.textContent=a.slice(0,++n).join('');timer=setTimeout(n<a.length?w:done,n<a.length?75:2800)})()}
+function next(){i++;const q=steps[i];bar.style.width=(i+1)/steps.length*100+'%';
+ if(i===steps.length-1)return gift();
+ m.textContent=q[0];h.textContent='';type(q[1],next)}
+function gift(){taps=0;m.textContent='💝';h.textContent='Wait, a surprise';t.textContent='Tap the button five times to fill my heart.';b.hidden=false;b.textContent='Send love (0/5)'}
+function fill(){taps++;m.style.fontSize=6+taps+'rem';b.textContent='Send love ('+taps+'/5)';for(let k=0;k<10;k++)heart();
+ if(taps<5)return;
+ m.style.fontSize='';m.textContent='🐼❤️🐭';h.textContent='Happy New Year, Chuhiya!';b.hidden=true;
+ if(!calm)for(let k=0;k<20;k++)setTimeout(burst,k*350);
+ timer=setTimeout(()=>type('May 2027 bring you a reason to smile every day. Bye, your Panda 🐼',()=>{b.hidden=false;b.textContent='Watch again';taps=-1}),1500)}
+b.onclick=()=>{if(i===steps.length-1&&taps>=0&&taps<5)return fill();clearTimeout(timer);i=-1;taps=0;b.hidden=true;next()};
+function heart(){const h=document.createElement('span');h.className='f';h.setAttribute('aria-hidden','true');h.textContent=['❤️','💖','💕','💗','💘','🌸'][Math.random()*6|0];h.style.left=Math.random()*96+'%';h.style.fontSize=14+Math.random()*22+'px';h.style.animationDuration=5+Math.random()*5+'s';document.body.append(h);h.onanimationend=()=>h.remove()}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(heart,250);
+b.addEventListener('click',()=>{for(let k=0;k<12;k++)setTimeout(heart,k*80)})}
+</script>
+</body>
+</html>
